@@ -4,7 +4,16 @@ import Pagination from '@/components/Pagination';
 import Property from '@/models/Property';
 import connectDB from '@/config/database';
 
-const PropertiesPage = async ({ searchParams: { pageSize = 9, page = 1 } }) => {
+const PropertiesPage = async ({
+  searchParams,
+}: {
+  searchParams?: {
+    pageSize?: string;
+    page?: string;
+  };
+}) => {
+  const pageSize = Number(searchParams?.pageSize ?? 9);
+  const page = Number(searchParams?.page ?? 1);
   await connectDB();
   const skip = (page - 1) * pageSize;
 
@@ -35,8 +44,8 @@ const PropertiesPage = async ({ searchParams: { pageSize = 9, page = 1 } }) => {
           )}
           {showPagination && (
             <Pagination
-              page={parseInt(page)}
-              pageSize={parseInt(pageSize)}
+              page={page}
+              pageSize={pageSize}
               totalItems={total}
             />
           )}

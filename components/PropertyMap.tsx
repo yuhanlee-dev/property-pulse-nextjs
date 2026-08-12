@@ -24,7 +24,8 @@ const PropertyMap = ({ property }) => {
     key: process.env.NEXT_PUBLIC_GOOGLE_GEOCODING_API_KEY,
     language: 'en',
     region: 'us',
-  });
+    outputFormat: 'json',
+  } as any);
 
   useEffect(() => {
     const fetchCoords = async () => {

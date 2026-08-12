@@ -11,8 +11,8 @@ const PropertyImages = ({ images }) => {
             <Item
               original={images[0]}
               thumbnail={images[0]}
-              width='1000'
-              height='600'
+              width={1000}
+              height={600}
             >
               {({ ref, open }) => (
                 <Image
@@ -43,8 +43,8 @@ const PropertyImages = ({ images }) => {
                   <Item
                     original={image}
                     thumbnail={image}
-                    width='1000'
-                    height='600'
+                    width={1000}
+                    height={600}
                   >
                     {({ ref, open }) => (
                       <Image

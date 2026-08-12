@@ -11,9 +11,10 @@ const SavedPropertiesPage = async () => {
   const { userId } = sessionUser;
 
   // NOTE: here we can make one database query by using Model.populate
-  const { bookmarks } = await User.findById(userId)
+  const user = (await User.findById(userId)
     .populate('bookmarks')
-    .lean();
+    .lean()) as any;
+  const bookmarks = user?.bookmarks ?? [];
 
   return (
     <section className='px-4 py-6'>
@@ -24,7 +25,7 @@ const SavedPropertiesPage = async () => {
         ) : (
           <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
             {bookmarks.map((property) => (
-              <PropertyCard key={property._id} property={property} />
+              <PropertyCard key={String(property._id)} property={property} />
             ))}
           </div>
         )}

@@ -14,7 +14,7 @@ const SearchResultsPage = async ({
   const locationPattern = new RegExp(location, 'i');
 
   // Match location pattern against database fields
-  let query = {
+  let query: any = {
     $or: [
       { name: locationPattern },
       { description: locationPattern },
@@ -55,7 +55,7 @@ const SearchResultsPage = async ({
           ) : (
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
               {properties.map((property) => (
-                <PropertyCard key={property._id} property={property} />
+                <PropertyCard key={String(property._id)} property={property} />
               ))}
             </div>
           )}

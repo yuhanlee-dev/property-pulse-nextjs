@@ -47,7 +47,7 @@ const MessagePage = async () => {
               <p>You have no messages</p>
             ) : (
               messages.map((message) => (
-                <MessageCard key={message._id} message={message} />
+                <MessageCard key={String(message._id)} message={message} />
               ))
             )}
           </div>

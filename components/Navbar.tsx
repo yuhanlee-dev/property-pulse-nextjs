@@ -6,7 +6,13 @@ import { usePathname } from 'next/navigation';
 import { FaGoogle } from 'react-icons/fa';
 import logo from '@/assets/images/logo-white.png';
 import profileDefault from '@/assets/images/profile.png';
-import { signIn, signOut, useSession, getProviders } from 'next-auth/react';
+import {
+  signIn,
+  signOut,
+  useSession,
+  getProviders,
+  type ClientSafeProvider,
+} from 'next-auth/react';
 import UnreadMessageCount from './UnreadMessageCount';
 
 const Navbar = () => {
@@ -15,7 +21,7 @@ const Navbar = () => {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [providers, setProviders] = useState(null);
+  const [providers, setProviders] = useState<Record<string, ClientSafeProvider> | null>(null);
 
   const pathname = usePathname();
 
@@ -185,13 +191,13 @@ const Navbar = () => {
                     role='menu'
                     aria-orientation='vertical'
                     aria-labelledby='user-menu-button'
-                    tabIndex='-1'
+                    tabIndex={-1}
                   >
                     <Link
                       href='/profile'
                       className='block px-4 py-2 text-sm text-gray-700'
                       role='menuitem'
-                      tabIndex='-1'
+                      tabIndex={-1}
                       id='user-menu-item-0'
                       onClick={() => {
                         setIsProfileMenuOpen(false);
@@ -203,7 +209,7 @@ const Navbar = () => {
                       href='/properties/saved'
                       className='block px-4 py-2 text-sm text-gray-700'
                       role='menuitem'
-                      tabIndex='-1'
+                      tabIndex={-1}
                       id='user-menu-item-2'
                       onClick={() => {
                         setIsProfileMenuOpen(false);
@@ -218,7 +224,7 @@ const Navbar = () => {
                       }}
                       className='block px-4 py-2 text-sm text-gray-700'
                       role='menuitem'
-                      tabIndex='-1'
+                      tabIndex={-1}
                       id='user-menu-item-2'
                     >
                       Sign Out

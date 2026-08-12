@@ -24,7 +24,7 @@ const HomeProperties = async () => {
               <p>No Properties Found</p>
             ) : (
               recentProperties.map((property) => (
-                <PropertyCard key={property._id} property={property} />
+                <PropertyCard key={String(property._id)} property={property} />
               ))
             )}
           </div>

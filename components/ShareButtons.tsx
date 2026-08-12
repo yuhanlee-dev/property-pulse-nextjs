@@ -21,7 +21,6 @@ const ShareButtons = ({ property }) => {
       <div className='flex gap-3 justify-center pb-5'>
         <FacebookShareButton
           url={shareUrl}
-          quote={property.name}
           hashtag={`#${property.type.replace(/\s/g, '')}ForRent`}
         >
           <FacebookIcon size={40} round={true} />

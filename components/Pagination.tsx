@@ -1,6 +1,14 @@
 import Link from 'next/link';
 
-const Pagination = ({ page, pageSize, totalItems }) => {
+const Pagination = ({
+  page,
+  pageSize,
+  totalItems,
+}: {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+}) => {
   const totalPages = Math.ceil(totalItems / pageSize);
   return (
     <section className='container mx-auto flex justify-center items-center my-8'>
